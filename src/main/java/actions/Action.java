@@ -1,5 +1,7 @@
 package actions;
 
+import world.WorldMap;
+
 public interface Action {
-    void makeAction();
+    void perform(WorldMap map);
 }

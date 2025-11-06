@@ -3,9 +3,8 @@ package entities.statics;
 import entities.Entity;
 
 public class Tree extends Entity {
-
     @Override
-    public char getIcon() {
-        return '♠';
+    public String getIcon() {
+        return "\uD83C\uDF33";
     }
 }

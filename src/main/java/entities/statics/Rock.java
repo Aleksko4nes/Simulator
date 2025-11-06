@@ -4,7 +4,7 @@ import entities.Entity;
 
 public class Rock extends Entity {
     @Override
-    public char getIcon() {
-        return '◈';
+    public String getIcon() {
+        return "\uD83C\uDFD4️";
     }
 }
