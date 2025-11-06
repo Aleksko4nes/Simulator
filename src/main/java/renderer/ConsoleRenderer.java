@@ -1,6 +1,8 @@
 package renderer;
 
 import entities.Entity;
+import entities.dynamics.Herbivore;
+import entities.dynamics.Predator;
 import entities.statics.Grass;
 import entities.statics.Rock;
 import entities.statics.Tree;
@@ -16,12 +18,16 @@ public class ConsoleRenderer implements Renderer {
                 Coordinate coordinate = new Coordinate(x, y);
                 Entity entity = map.getEntity(coordinate);
                 if (entity == null) {
-                    System.out.print(".");
+                    System.out.print("\uD83D\uDFEB");
                 } else if (entity instanceof Rock) {
                     System.out.print(entity.getIcon());
                 } else if (entity instanceof Tree) {
                     System.out.print(entity.getIcon());
                 } else if (entity instanceof Grass){
+                    System.out.print(entity.getIcon());
+                } else if (entity instanceof Herbivore) {
+                    System.out.print(entity.getIcon());
+                } else if (entity instanceof Predator) {
                     System.out.print(entity.getIcon());
                 }
             }
