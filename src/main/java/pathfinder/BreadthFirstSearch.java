@@ -45,4 +45,16 @@ public class BreadthFirstSearch implements PathFinder {
         }
         return null;
     }
+
+    public boolean isFoodNear(WorldMap map, Coordinate current, Class<? extends Food> food) {
+        List<Coordinate> neighbors = current.getNeighbors();
+
+        for (Coordinate neighbor : neighbors) {
+                Entity entity = map.getEntity(neighbor);
+                if (food.isInstance(entity)) {
+                    return true;
+            }
+        }
+        return false;
+    }
 }

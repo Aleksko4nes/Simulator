@@ -6,14 +6,18 @@ import world.Coordinate;
 import world.WorldMap;
 
 public class Grass extends Entity implements Food {
-    private Coordinate coordinate;
-    private final static int HEALING_VALUE = 5;
+    private final int healingValue;
 
-    @Override
-    public void die(WorldMap map) {
-        if (!(map.getEntity(this.coordinate) == null)) {
-            map.setEntity(this.coordinate, null);
-        }
+    public Grass() {
+        this.healingValue = 5;
+    }
+
+    public Coordinate getCoordinate() {
+        return this.coordinate;
+    }
+
+    public int getHealingValue() {
+        return healingValue;
     }
 
     @Override
