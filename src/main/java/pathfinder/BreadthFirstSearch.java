@@ -9,10 +9,19 @@ import java.util.*;
 
 public class BreadthFirstSearch implements PathFinder {
 
-    @Override
-    public Coordinate getCoordinateForNextMoveToFood(WorldMap map, Coordinate start) {
+    private final WorldMap map;
 
-        if (start == null) return null;
+    public BreadthFirstSearch(WorldMap worldMap) {
+        this.map = worldMap;
+    }
+
+
+    @Override
+    public List<Coordinate> getPathToFood(Coordinate start, Class<? extends Food> food) {
+
+        List<Coordinate> path = new ArrayList<>();
+
+        if (start == null) return path;
 
         Queue<Coordinate> queue = new LinkedList<>();
         Set<Coordinate> visited = new HashSet<>();
@@ -22,27 +31,48 @@ public class BreadthFirstSearch implements PathFinder {
         visited.add(start);
         parent.put(start, null);
 
+        Coordinate foodCoordinate = null;
+
         while (!queue.isEmpty()) {
             Coordinate current = queue.poll();
             Entity inCellEntity = map.getEntity(current);
 
-            if (inCellEntity instanceof Food) {
-                Coordinate step = current;
-                while (parent.get(current) != null && parent.get(step) != start){
-                    step = parent.get(step);
-                }
-                return parent.get(step) == start ? step : null;
+            if (food.isInstance(inCellEntity)) {
+                foodCoordinate = current;
+                break;
             }
 
             List<Coordinate> neighbors = current.getNeighbors();
             for (Coordinate neighbor : neighbors) {
-                if (visited.contains(neighbor) && map.isValidMove(current)) {
+                if (!visited.contains(neighbor) && map.isValidCoordinate(neighbor)) {
                     queue.add(neighbor);
                     visited.add(neighbor);
                     parent.put(neighbor, current);
                 }
             }
         }
-        return null;
+
+        if (foodCoordinate == null) {
+            return path;
+        }
+
+        Coordinate current = foodCoordinate;
+        while (current != null) {
+            path.add(0, current);
+            current = parent.get(current);
+        }
+        return path;
+    }
+
+    @Override
+    public Coordinate getNeighborCoordinateWithFood(Coordinate current, Class<? extends Food> food) {
+        List<Coordinate> neighbors = current.getNeighbors();
+        for (Coordinate neighbor : neighbors) {
+            if (map.isValidCoordinate(neighbor)) {
+                Entity entity = map.getEntity(neighbor);
+                if (food.isInstance(entity)) {return neighbor;}
+            }
+        }
+        return current;
     }
 }

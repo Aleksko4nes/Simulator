@@ -3,7 +3,7 @@ package actions;
 import entities.MovableEntity;
 import world.WorldMap;
 
-public abstract class MoveAction implements Action {
+public class MoveAction implements Action {
 
     @Override
     public void perform(WorldMap map) {

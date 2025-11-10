@@ -18,10 +18,6 @@ public class Predator extends Creature implements MovableEntity {
         return this.coordinate;
     }
 
-    @Override
-    public void setCoordinate(Coordinate coordinate) {
-        this.coordinate = coordinate;
-    }
 
     @Override
     public String getIcon() {

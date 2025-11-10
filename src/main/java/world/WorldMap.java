@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 public class WorldMap {
-    private int height;
-    private int wight;
+    private final int height;
+    private final int wight;
     private Map<Coordinate, Entity> cells = new HashMap<>();
 
     public WorldMap(int height, int wight) {
@@ -31,8 +31,12 @@ public class WorldMap {
         return entities;
     }
 
-    public boolean isValidMove(Coordinate coordinate) {
+    public boolean isValidCoordinate(Coordinate coordinate) {
         return coordinate.x() < wight && coordinate.y() < height;
+    }
+
+    public void deleteEntity(Coordinate coordinate) {
+        cells.replace(coordinate, null);
     }
 
     public void setEntity (Coordinate coordinate, Entity entity) {

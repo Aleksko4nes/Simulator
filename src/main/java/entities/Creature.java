@@ -1,7 +1,24 @@
 package entities;
 
-import world.Coordinate;
-
 public abstract class Creature extends Entity {
-    protected Coordinate coordinate;
+
+    protected int healthPoint;
+    protected int speed;
+
+
+    public int getHealthPoint() {
+        return healthPoint;
+    }
+
+    public void setHealthPoint(int healthPoint) {
+        this.healthPoint = healthPoint;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
 }

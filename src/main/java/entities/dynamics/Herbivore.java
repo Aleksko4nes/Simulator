@@ -1,52 +1,48 @@
 package entities.dynamics;
 
-import actions.move_strategy.HerbivoreMoveStrategy;
-import actions.move_strategy.MoveStrategy;
 import entities.Creature;
 import entities.Food;
 import entities.MovableEntity;
 import entities.statics.Grass;
+import pathfinder.BreadthFirstSearch;
+import pathfinder.PathFinder;
 import world.Coordinate;
 import world.WorldMap;
 
+import java.util.List;
+import java.util.Random;
+
+
 public class Herbivore extends Creature implements Food, MovableEntity {
-    private MoveStrategy moveStrategy;
-    private int healthValue;
 
     public Herbivore() {
-        this.healthValue = 10;
-        this.coordinate = null;
-        this.moveStrategy = new HerbivoreMoveStrategy();
-    }
-
-    @Override
-    public void die(WorldMap map) {
-        if (!(map.getEntity(this.coordinate) == null)) {
-            map.setEntity(this.coordinate, null);
-        }
+        this.speed = 1;
+        this.healthPoint = 10;
     }
 
     @Override
     public void makeMove(WorldMap map) {
-        moveStrategy.makeMove(map);
+        if (this.coordinate == null) {
+            System.out.println("Ошибка: координаты Herbivore не установлены");
+            return;
+        }
+        PathFinder pathFinder = new BreadthFirstSearch(map);
+        Coordinate neighborFoodCoordinate = pathFinder.getNeighborCoordinateWithFood(this.getCoordinate(), Grass.class);
+        List<Coordinate> pathToFood = pathFinder.getPathToFood(this.getCoordinate(), Grass.class);
+
+        if (neighborFoodCoordinate != null) {
+            eatFood(map, neighborFoodCoordinate);
+        } else if (pathToFood != null){
+            makeMoveToFood(map, pathToFood);
+        } else {
+            makeRandomMove(map);
+        }
     }
+
 
     @Override
-    public Coordinate getCoordinate() {
-        return this.coordinate;
-    }
-
-    @Override
-    public void setCoordinate(Coordinate coordinate) {
-        this.coordinate = coordinate;
-    }
-
-    public int getHealthValue() {
-        return healthValue;
-    }
-
-    public void setHealthValue(int healthValue) {
-        this.healthValue = healthValue;
+    public void die(WorldMap map) {
+        map.deleteEntity(this.getCoordinate());
     }
 
     @Override
@@ -54,8 +50,23 @@ public class Herbivore extends Creature implements Food, MovableEntity {
         return "\uD83E\uDD93";
     }
 
-    private Food canEat() {
-        return new Grass();
+    private void makeMoveToFood(WorldMap map, List<Coordinate> moveTo) {
+        map.deleteEntity(this.getCoordinate());
+        map.setEntity(moveTo.get(speed), this);
     }
+
+    private void eatFood(WorldMap map, Coordinate foodCoordinate) {
+        map.deleteEntity(this.getCoordinate());
+        map.setEntity(foodCoordinate, this);
+        this.healthPoint += Grass.getHealingValue();
+    }
+
+    private void makeRandomMove(WorldMap map) {
+        Random random = new Random();
+        List<Coordinate> possibleMoves = this.coordinate.getNeighbors();
+        map.deleteEntity(this.getCoordinate());
+        map.setEntity(possibleMoves.get(random.nextInt(possibleMoves.size())), this);
+    }
+
 
 }

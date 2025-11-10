@@ -61,6 +61,7 @@ public class InitMapAction implements Action {
             if(map.getEntity(coordinate) == null) {
                 Entity entity = spawnHerbivore.createEntity();
                 map.setEntity(coordinate, entity);
+                entity.setCoordinate(coordinate);
             } else {
                 i--;
             }
