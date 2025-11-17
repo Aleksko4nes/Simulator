@@ -1,7 +1,6 @@
 package entities.dynamics;
 
 import entities.Creature;
-import entities.Food;
 import entities.MovableEntity;
 import world.Coordinate;
 import world.WorldMap;

@@ -7,7 +7,7 @@ import world.WorldMap;
 import java.util.Random;
 
 public abstract class SpawnAction implements Action {
-    public abstract Entity createEntity ();
+    public abstract Entity createEntity();
 
     @Override
     public void perform(WorldMap map) {

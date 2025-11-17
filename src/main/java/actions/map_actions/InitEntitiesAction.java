@@ -9,11 +9,11 @@ import world.WorldMap;
 import java.util.Random;
 import java.util.Scanner;
 
-public class InitMapAction implements Action {
+public class InitEntitiesAction implements Action {
     private final WorldMap map;
     private final Random random;
 
-    public InitMapAction(WorldMap map) {
+    public InitEntitiesAction(WorldMap map) {
         this.map = map;
         this.random = new Random();
     }
