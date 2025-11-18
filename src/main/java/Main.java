@@ -1,9 +1,3 @@
-import actions.Action;
-import actions.MoveAction;
-import actions.map_actions.InitEntitiesAction;
-import renderer.ConsoleRenderer;
-import renderer.Renderer;
-import world.WorldMap;
 
 
 public class Main {

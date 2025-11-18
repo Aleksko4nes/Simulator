@@ -37,9 +37,6 @@ public class WorldMapCreator {
                 } catch (NumberFormatException e) {
                     System.out.println("Не шути! Вводи нормально");
                 }
-                finally {
-                    scanner.close();
-                }
             }
             return new WorldMap(height, width);
     }

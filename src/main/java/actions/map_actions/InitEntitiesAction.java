@@ -44,6 +44,7 @@ public class InitEntitiesAction implements Action {
             if(map.getEntity(coordinate) == null) {
                 Entity entity = spawnPredator.createEntity();
                 map.setEntity(coordinate, entity);
+                entity.setCoordinate(coordinate);
             } else {
                 i--;
             }
