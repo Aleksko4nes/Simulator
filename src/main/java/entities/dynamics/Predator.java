@@ -3,6 +3,7 @@ package entities.dynamics;
 import actions.strategy.MoveStrategy;
 import actions.strategy.PredatorMoveStrategy;
 import entities.Creature;
+import entities.Food;
 import entities.MovableEntity;
 import world.Coordinate;
 import world.WorldMap;
@@ -15,17 +16,36 @@ public class Predator extends Creature implements MovableEntity {
         this.healthPoint = 10;
         this.speed = 1;
         this.attackValue = 7;
+        this.coordinate = null;
     }
 
     @Override
     public void makeMove(WorldMap map) {
-    strategy.makeMove(map, this.coordinate);
+        Coordinate newCoordinate = strategy.getMove(map, this.coordinate);
+        if (canEat(map, newCoordinate)) {
+            eatFoodOrAttack(map, newCoordinate);
+        }
+        map.deleteEntity(this.coordinate);
+        map.setEntity(newCoordinate, this);
+        this.coordinate = newCoordinate;
     }
 
-    public int getAttackValue() {
-        return this.attackValue;
+    private void eatFoodOrAttack(WorldMap map, Coordinate foodCoordinate) {
+        Food food = (Food) map.getEntity(foodCoordinate);
+        if (food.getHealthPoint() > attackValue) {
+            attack(food);
+        } else {
+            food.die(map);
+        }
     }
 
+    private void attack(Food food) {
+        food.setHealthPoint(food.getHealthPoint() - attackValue);
+    }
+
+    private boolean canEat(WorldMap map, Coordinate coordinate) {
+        return map.getEntity(coordinate) instanceof Herbivore;
+    }
 
     @Override
     public String getIcon() {

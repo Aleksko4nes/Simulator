@@ -9,14 +9,12 @@ import world.WorldMapCreator;
 import java.util.List;
 
 public class Simulation {
-    private WorldMap map;
-    private int turnCount;
+    private final WorldMap map = WorldMapCreator.createMap();
     private final Renderer renderer = new ConsoleRenderer();
     private final List<Action> initActions;
     private final List<Action> turnActions;
 
     public Simulation() {
-        this.map = WorldMapCreator.createMap();
         this.initActions = List.of(new InitEntitiesAction(map));
         this.turnActions = List.of(new MoveAction());
     }
@@ -25,14 +23,13 @@ public class Simulation {
         initMap();
         while (true) {
             {
-                makeTurn();
                 renderer.render(map);
+                makeTurn();
                 try {
                     Thread.sleep(2000);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
-
             }
         }
     }
@@ -47,7 +44,6 @@ public class Simulation {
     private void initMap() {
         for (Action action : initActions) {
             action.perform(map);
-            renderer.render(map);
         }
     }
 }

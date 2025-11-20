@@ -4,5 +4,5 @@ import world.Coordinate;
 import world.WorldMap;
 
 public interface MoveStrategy {
-    void makeMove(WorldMap worldMap, Coordinate coordinate);
+    Coordinate getMove(WorldMap worldMap, Coordinate coordinate);
 }

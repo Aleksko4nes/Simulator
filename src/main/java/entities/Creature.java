@@ -5,7 +5,6 @@ public abstract class Creature extends Entity {
     protected int healthPoint;
     protected int speed;
 
-
     public int getHealthPoint() {
         return healthPoint;
     }

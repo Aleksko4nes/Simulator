@@ -1,56 +1,69 @@
 package actions.strategy;
 
+import config.Config;
 import entities.Creature;
+import entities.Food;
+import entities.dynamics.Herbivore;
 import entities.statics.Grass;
 import pathfinder.BreadthFirstSearch;
 import pathfinder.PathFinder;
 import world.Coordinate;
 import world.WorldMap;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class HerbivoreMoveStrategy implements MoveStrategy {
 
     @Override
-    public void makeMove(WorldMap worldMap, Coordinate current) {
+    public Coordinate getMove(WorldMap worldMap, Coordinate current) {
 
         PathFinder pathFinder = new BreadthFirstSearch(worldMap);
         Coordinate neighborFoodCoordinate = pathFinder.getNeighborCoordinateWithFood(current, Grass.class);
         List<Coordinate> pathToFood = pathFinder.getPathToFood(current, Grass.class);
 
         if (neighborFoodCoordinate != null && neighborFoodCoordinate != current) {
-            eatFood(worldMap, neighborFoodCoordinate, current);
-        } else if (pathToFood != null){
-            makeMoveToFood(worldMap, pathToFood, current);
+            return neighborFoodCoordinate;
+
+        } else if (pathToFood != null) {
+            return getMoveToFood(worldMap, pathToFood, current);
+        } else return getRandomMove(worldMap, current);
+    }
+
+    private Coordinate getMoveToFood(WorldMap map, List<Coordinate> moveTo, Coordinate coordinate) {
+
+        if (moveTo.size() <= 2) {
+            return moveTo.getFirst();
+        } else {
+            Coordinate newCoordinate = moveTo.get(Config.HERBIVORE_SPEED_VALUE);
+            if (isValidMove(newCoordinate, map)) {
+                return newCoordinate;
+            }
         }
-       // makeRandomMove(worldMap, current);
+        return coordinate;
     }
 
-    private void makeMoveToFood(WorldMap map, List<Coordinate> moveTo, Coordinate coordinate) {
-        Creature entity = (Creature) map.getEntity(coordinate);
-        map.deleteEntity(coordinate);
-        Coordinate newCoordinate = moveTo.get(entity.getSpeed());
-        map.setEntity(newCoordinate, entity);
-        entity.setCoordinate(newCoordinate);
-    }
-
-    private void eatFood(WorldMap map, Coordinate foodCoordinate, Coordinate current) {
-        Creature entity = (Creature) map.getEntity(current);
-        map.deleteEntity(current);
-        map.setEntity(foodCoordinate, entity);
-        entity.setHealthPoint(entity.getHealthPoint() + Grass.getHealingValue());
-        entity.setCoordinate(foodCoordinate);
-    }
-
-    private void makeRandomMove(WorldMap map, Coordinate current) {
-        Random random = new Random();
-        Creature entity = (Creature) map.getEntity(current);
+    private Coordinate getRandomMove(WorldMap map, Coordinate current) {
         List<Coordinate> possibleMoves = current.getNeighbors();
-        Coordinate newCoordinate = possibleMoves.get(random.nextInt(possibleMoves.size()));
-        map.deleteEntity(current);
-        entity.setCoordinate(newCoordinate);
-        map.setEntity(newCoordinate, entity);
+        List<Coordinate> validPossibleMoves = new ArrayList<>();
+        for (Coordinate coordinate : possibleMoves) {
+            if (map.isValidCoordinate(coordinate)) {
+                validPossibleMoves.add(coordinate);
+            }
+        }
+        for (Coordinate newCord : validPossibleMoves) {
+            if (isValidMove(newCord, map)) {
+                return newCord;
+            }
+        }
+        return current;
+    }
 
+    private boolean isValidMove(Coordinate newCoordinate, WorldMap map) {
+        if (map.isValidCoordinate(newCoordinate)) {
+            return map.getEntity(newCoordinate) == null;
+        }
+        return false;
     }
 }
