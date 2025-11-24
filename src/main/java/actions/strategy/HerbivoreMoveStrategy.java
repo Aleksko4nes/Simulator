@@ -1,18 +1,13 @@
 package actions.strategy;
 
 import config.Config;
-import entities.Creature;
-import entities.Food;
-import entities.dynamics.Herbivore;
 import entities.statics.Grass;
 import pathfinder.BreadthFirstSearch;
 import pathfinder.PathFinder;
 import world.Coordinate;
 import world.WorldMap;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class HerbivoreMoveStrategy implements MoveStrategy {
 

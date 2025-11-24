@@ -50,7 +50,7 @@ public class BreadthFirstSearch implements PathFinder {
                     Entity neighborEntity = map.getEntity(neighbor);
 
                     if (neighborEntity instanceof Obstacle) {
-                        visited.add(neighbor); // Помечаем как посещенную, но не добавляем в очередь
+                        visited.add(neighbor);
                         continue;
                     }
 

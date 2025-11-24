@@ -1,11 +1,6 @@
 package renderer;
 
 import entities.Entity;
-import entities.dynamics.Herbivore;
-import entities.dynamics.Predator;
-import entities.statics.Grass;
-import entities.statics.Rock;
-import entities.statics.Tree;
 import world.Coordinate;
 import world.WorldMap;
 

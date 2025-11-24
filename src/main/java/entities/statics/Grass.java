@@ -8,11 +8,9 @@ import world.WorldMap;
 public class Grass extends Entity implements Food {
 
     private final int healthValue;
-    private final int healingValue;
 
     public Grass() {
         this.healthValue = Config.GRASS_HEALTH_VALUE;
-        this.healingValue = Config.GRASS_HEALING_VALUE;
     }
 
     @Override

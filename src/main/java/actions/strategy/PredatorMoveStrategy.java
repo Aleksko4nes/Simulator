@@ -1,21 +1,14 @@
 package actions.strategy;
 
 import config.Config;
-import entities.Creature;
-import entities.Entity;
-import entities.Food;
 import entities.dynamics.Herbivore;
-import entities.dynamics.Predator;
-import entities.statics.Grass;
 import pathfinder.BreadthFirstSearch;
 import pathfinder.PathFinder;
 import world.Coordinate;
 import world.WorldMap;
-
-import java.awt.event.PaintEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+
 
 public class PredatorMoveStrategy implements MoveStrategy {
 
@@ -53,9 +46,9 @@ public class PredatorMoveStrategy implements MoveStrategy {
                 validPossibleMoves.add(coordinate);
             }
         }
-        for (Coordinate newCoord : validPossibleMoves) {
-            if (isValidMove(newCoord, map)) {
-                return newCoord;
+        for (Coordinate newCord : validPossibleMoves) {
+            if (isValidMove(newCord, map)) {
+                return newCord;
             }
         }
         return current;

@@ -10,5 +10,5 @@ public class Config {
 
     public final static int PREDATOR_SPEED_VALUE = 2;
     public final static int PREDATOR_ATTACK_VALUE = 7;
-    public final static int PREDADOR_HEALTH_VALUE = 10;
+    public final static int PREDATOR_HEALTH_VALUE = 10;
 }

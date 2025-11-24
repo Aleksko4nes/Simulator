@@ -4,7 +4,6 @@ import actions.strategy.MoveStrategy;
 import actions.strategy.PredatorMoveStrategy;
 import config.Config;
 import entities.Creature;
-import entities.Entity;
 import entities.Food;
 import entities.MovableEntity;
 import world.Coordinate;
@@ -15,7 +14,7 @@ public class Predator extends Creature implements MovableEntity {
     private final int attackValue;
 
     public Predator() {
-        this.healthPoint = Config.PREDADOR_HEALTH_VALUE;
+        this.healthPoint = Config.PREDATOR_HEALTH_VALUE;
         this.speed = Config.PREDATOR_SPEED_VALUE;
         this.attackValue = Config.PREDATOR_ATTACK_VALUE;
         this.coordinate = null;

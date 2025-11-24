@@ -2,6 +2,7 @@ package actions;
 
 import entities.MovableEntity;
 import entities.dynamics.Herbivore;
+import entities.dynamics.Predator;
 import world.WorldMap;
 
 import java.util.List;
@@ -22,10 +23,11 @@ public class MoveAction implements Action {
             }
         }
     }
+
     private void makePredatorMove(WorldMap map) {
         List<MovableEntity> movableEntities = map.getMovableEntities();
         for (MovableEntity entity : movableEntities) {
-            if (entity instanceof Herbivore) {
+            if (entity instanceof Predator) {
                 entity.makeMove(map);
             }
         }
