@@ -2,7 +2,9 @@ package entities.dynamics;
 
 import actions.strategy.MoveStrategy;
 import actions.strategy.PredatorMoveStrategy;
+import config.Config;
 import entities.Creature;
+import entities.Entity;
 import entities.Food;
 import entities.MovableEntity;
 import world.Coordinate;
@@ -13,9 +15,9 @@ public class Predator extends Creature implements MovableEntity {
     private final int attackValue;
 
     public Predator() {
-        this.healthPoint = 10;
-        this.speed = 1;
-        this.attackValue = 7;
+        this.healthPoint = Config.PREDADOR_HEALTH_VALUE;
+        this.speed = Config.PREDATOR_SPEED_VALUE;
+        this.attackValue = Config.PREDATOR_ATTACK_VALUE;
         this.coordinate = null;
     }
 
@@ -31,11 +33,13 @@ public class Predator extends Creature implements MovableEntity {
     }
 
     private void eatFoodOrAttack(WorldMap map, Coordinate foodCoordinate) {
-        Food food = (Food) map.getEntity(foodCoordinate);
-        if (food.getHealthPoint() > attackValue) {
-            attack(food);
-        } else {
-            food.die(map);
+        if (canEat(map, foodCoordinate)) {
+            Food food = (Food) map.getEntity(foodCoordinate);
+            if (food.getHealthPoint() > attackValue) {
+                attack(food);
+            } else {
+                food.die(map);
+            }
         }
     }
 

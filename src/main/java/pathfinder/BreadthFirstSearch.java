@@ -2,6 +2,7 @@ package pathfinder;
 
 import entities.Entity;
 import entities.Food;
+import entities.Obstacle;
 import world.Coordinate;
 import world.WorldMap;
 
@@ -44,7 +45,15 @@ public class BreadthFirstSearch implements PathFinder {
 
             List<Coordinate> neighbors = current.getNeighbors();
             for (Coordinate neighbor : neighbors) {
+
                 if (!visited.contains(neighbor) && map.isValidCoordinate(neighbor)) {
+                    Entity neighborEntity = map.getEntity(neighbor);
+
+                    if (neighborEntity instanceof Obstacle) {
+                        visited.add(neighbor); // Помечаем как посещенную, но не добавляем в очередь
+                        continue;
+                    }
+
                     queue.add(neighbor);
                     visited.add(neighbor);
                     parent.put(neighbor, current);
@@ -58,7 +67,7 @@ public class BreadthFirstSearch implements PathFinder {
 
         Coordinate current = foodCoordinate;
         while (current != null) {
-            path.add(0, current);
+            path.addFirst(current);
             current = parent.get(current);
         }
         return path;

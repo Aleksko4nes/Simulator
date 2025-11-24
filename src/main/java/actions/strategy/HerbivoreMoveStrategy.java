@@ -25,7 +25,6 @@ public class HerbivoreMoveStrategy implements MoveStrategy {
 
         if (neighborFoodCoordinate != null && neighborFoodCoordinate != current) {
             return neighborFoodCoordinate;
-
         } else if (pathToFood != null) {
             return getMoveToFood(worldMap, pathToFood, current);
         } else return getRandomMove(worldMap, current);

@@ -29,7 +29,7 @@ public class Herbivore extends Creature implements Food, MovableEntity {
         if (canEat(map, newCoordinate)) {
             eatFood(map, newCoordinate);
         }
-        map.deleteEntity(this.coordinate);
+        die(map);
         map.setEntity(newCoordinate, this);
         this.coordinate = newCoordinate;
     }

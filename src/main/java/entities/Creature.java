@@ -12,8 +12,4 @@ public abstract class Creature extends Entity {
     public void setHealthPoint(int healthPoint) {
         this.healthPoint = healthPoint;
     }
-
-    public int getSpeed() {
-        return speed;
-    }
 }
