@@ -9,13 +9,15 @@ import world.WorldMap;
 import java.util.Random;
 import java.util.Scanner;
 
-public class InitMapAction implements Action {
+public class InitEntitiesAction implements Action {
     private final WorldMap map;
     private final Random random;
+    private final Scanner scanner;
 
-    public InitMapAction(WorldMap map) {
+    public InitEntitiesAction(WorldMap map, Scanner scanner) {
         this.map = map;
         this.random = new Random();
+        this.scanner = scanner;
     }
 
     @Override
@@ -25,10 +27,8 @@ public class InitMapAction implements Action {
     }
 
     private void initCreatures() {
-        Scanner scanner = new Scanner(System.in);
         int predatorCount = getPredatorCountFromScanner(scanner);
         int herbivoreCount = getHerbivoreCountFromScanner(scanner);
-        scanner.close();
 
         initHerbivore(herbivoreCount);
         initPredator(predatorCount);
@@ -44,6 +44,7 @@ public class InitMapAction implements Action {
             if(map.getEntity(coordinate) == null) {
                 Entity entity = spawnPredator.createEntity();
                 map.setEntity(coordinate, entity);
+                entity.setCoordinate(coordinate);
             } else {
                 i--;
             }
@@ -69,10 +70,9 @@ public class InitMapAction implements Action {
     }
 
     private int getHerbivoreCountFromScanner(Scanner scanner) {
-        int herbivoreCount = 0;
-        boolean isValidInput = false;
+        int herbivoreCount;
 
-        while (!isValidInput) {
+        while (true) {
             System.out.print("Введите количество Травоядных:");
             String line = scanner.nextLine();
 
@@ -83,24 +83,21 @@ public class InitMapAction implements Action {
                 } else if (!isValidHerbivoreCount(herbivoreCount)) {
                     throw new InvalidInputException("Слишком много Травоядных на этой карте, давай по-меньше");
                 } else {
-                    isValidInput = true;
                     return herbivoreCount;
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Не валидное число");;
+                System.out.println("Не валидное число");
             } catch (InvalidInputException e) {
                 System.out.println(e.getMessage());
             }
         }
-        return herbivoreCount;
     }
 
     private int getPredatorCountFromScanner(Scanner scanner) {
-        int predatorCount = 0;
-        boolean isValidInput = false;
+        int predatorCount;
 
-        while (!isValidInput) {
+        while (true) {
             System.out.print("Введите количество Хищников:");
             String line = scanner.nextLine();
 
@@ -111,17 +108,15 @@ public class InitMapAction implements Action {
                 } else if (!isValidPredatorCount(predatorCount)) {
                     throw new InvalidInputException("Слишком много Хищников на этой карте, давай по-меньше");
                 } else {
-                    isValidInput = true;
                     return predatorCount;
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("Не валидное число");;
+                System.out.println("Не валидное число");
             } catch (InvalidInputException e) {
                 System.out.println(e.getMessage());
             }
         }
-        return predatorCount;
     }
 
     private void initStaticItems() {

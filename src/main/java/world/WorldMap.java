@@ -11,7 +11,7 @@ import java.util.Map;
 public class WorldMap {
     private final int height;
     private final int wight;
-    private Map<Coordinate, Entity> cells = new HashMap<>();
+    private final Map<Coordinate, Entity> cells = new HashMap<>();
 
     public WorldMap(int height, int wight) {
         this.height = height;
